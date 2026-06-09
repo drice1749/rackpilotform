@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Accuracy — Operator Input</title>
+<style>
+  :root{
+    --steel:#2b2f33; --steel-2:#3a4044; --concrete:#c8c5bd; --concrete-lt:#e4e1da;
+    --hazard:#f4b400; --hazard-ink:#1a1c1e; --line:#54595e; --ink:#e8e6e1;
+    --muted:#9aa0a4; --safety:#e05a2b; --field:#1f2326;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--steel);
+    background-image:
+      linear-gradient(rgba(0,0,0,.18) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,0,0,.18) 1px,transparent 1px);
+    background-size:38px 38px;
+    color:var(--ink); font-family:"Helvetica Neue",Arial,sans-serif; line-height:1.5;
+    padding:0 0 80px;
+  }
+  .hazard{height:14px;background:repeating-linear-gradient(45deg,var(--hazard) 0 26px,var(--hazard-ink) 26px 52px)}
+  .wrap{max-width:700px;margin:0 auto;padding:0 22px}
+  header{padding:44px 0 26px;border-bottom:3px solid var(--hazard);position:relative}
+  .placard{
+    display:inline-block;background:var(--hazard);color:var(--hazard-ink);
+    font-family:"Courier New",monospace;font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;padding:5px 11px;margin-bottom:16px;
+  }
+  h1{font-size:32px;line-height:1.05;margin-bottom:16px;font-weight:800;letter-spacing:-0.5px;text-transform:uppercase}
+  .lede{font-size:15px;color:var(--concrete);max-width:580px}
+  .lede strong{color:var(--hazard)}
+  .est{font-family:"Courier New",monospace;font-size:12px;color:var(--muted);margin-top:16px;display:inline-block;border:1px solid var(--line);padding:5px 11px}
+  section{padding:30px 0 10px;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .sec-no{font-family:"Courier New",monospace;font-size:26px;font-weight:700;color:var(--hazard);line-height:1}
+  .sec-title{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--concrete);font-weight:700}
+  .q{margin-bottom:22px}
+  label{display:block;font-size:15px;font-weight:600;margin-bottom:7px;color:var(--ink)}
+  .hint{font-size:13px;color:var(--muted);font-weight:400;margin-bottom:8px;font-style:italic}
+  textarea,input[type=text]{
+    width:100%;border:1px solid var(--line);background:var(--field);border-radius:0;
+    padding:11px 13px;font-size:15px;font-family:inherit;color:var(--ink);resize:vertical;
+  }
+  textarea{min-height:78px}
+  textarea::placeholder,input::placeholder{color:#6d7378}
+  textarea:focus,input:focus{outline:2px solid var(--hazard);border-color:var(--hazard);background:#23282b}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .opt{border:1px solid var(--line);background:var(--field);padding:8px 14px;font-size:14px;cursor:pointer;user-select:none;color:var(--concrete)}
+  .opt input{margin-right:7px;accent-color:var(--hazard)}
+  .opt:has(input:checked){background:var(--hazard);border-color:var(--hazard);color:var(--hazard-ink);font-weight:700}
+  .actions{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:15px 28px;cursor:pointer;border:2px solid}
+  .primary{background:var(--safety);color:#fff;border-color:var(--safety)}
+  .primary:hover{background:#c4451c}
+  .ghost{background:transparent;color:var(--concrete);border-color:var(--line)}
+  .ghost:hover{border-color:var(--concrete);color:var(--ink)}
+  .note{font-size:12px;color:var(--muted);margin-top:16px;font-family:"Courier New",monospace}
+  .thanks{display:none;text-align:center;padding:70px 20px}
+  .thanks .placard{margin-bottom:18px}
+  .thanks h2{font-size:26px;margin-bottom:12px;text-transform:uppercase}
+  @media(max-width:520px){h1{font-size:26px}.wrap{padding:0 16px}.sec-no{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="hazard"></div>
+<div class="wrap">
+  <header>
+    <div class="placard">Operator Input · Confidential</div>
+    <h1>How does your floor keep inventory truth?</h1>
+    <p class="lede">I'm a Memphis-based builder trying to understand where inventory and location accuracy actually breaks down on real warehouse floors. <strong>This isn't a sales pitch</strong> — I'm in learning mode, and your day-to-day is the thing I can't get from anywhere else. Skip anything that doesn't apply.</p>
+    <span class="est">EST. 6 MIN · OPEN-ENDED ANSWERS WELCOME</span>
+  </header>
+
+  <form id="form">
+    <section>
+      <div class="sec-head"><span class="sec-no">01</span><span class="sec-title">Your operation</span></div>
+      <div class="q">
+        <label>Your role / title</label>
+        <input type="text" name="role" placeholder="e.g. Operations Manager, Inventory Control Lead">
+      </div>
+      <div class="q">
+        <label>What system runs your warehouse? (WMS / ERP)</label>
+        <div class="hint">Name it if you can — and tell me what it does well and what it doesn't.</div>
+        <textarea name="system"></textarea>
+      </div>
+      <div class="q">
+        <label>What channels do you fulfill across?</label>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="ch" value="B2B / wholesale">B2B / wholesale</label>
+          <label class="opt"><input type="checkbox" name="ch" value="DTC ecommerce">DTC ecommerce</label>
+          <label class="opt"><input type="checkbox" name="ch" value="Dropship">Dropship</label>
+          <label class="opt"><input type="checkbox" name="ch" value="Retail compliance">Retail compliance</label>
+          <label class="opt"><input type="checkbox" name="ch" value="Multiple clients (3PL)">Multiple clients (3PL)</label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-no">02</span><span class="sec-title">Where it breaks</span></div>
+      <div class="q">
+        <label>How do you track where things are physically located today?</label>
+        <textarea name="track"></textarea>
+      </div>
+      <div class="q">
+        <label>Walk me through the last time a location or count didn't match the system.</label>
+        <div class="hint">A specific story is worth more than a general answer — what happened, and what did it take to sort out?</div>
+        <textarea name="story"></textarea>
+      </div>
+      <div class="q">
+        <label>How often does that kind of thing happen?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="freq" value="Daily">Daily</label>
+          <label class="opt"><input type="radio" name="freq" value="Weekly">Weekly</label>
+          <label class="opt"><input type="radio" name="freq" value="Monthly">Monthly</label>
+          <label class="opt"><input type="radio" name="freq" value="Rarely">Rarely</label>
+        </div>
+      </div>
+      <div class="q">
+        <label>What does it cost you when it goes wrong?</label>
+        <div class="hint">Time, mis-picks, written-off inventory, unhappy clients — whatever's real.</div>
+        <textarea name="cost"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-no">03</span><span class="sec-title">The multi-channel seam</span></div>
+      <div class="q">
+        <label>Do any channels or feeds NOT load cleanly into your main system? What breaks?</label>
+        <div class="hint">Dropship and outside fulfillment channels are the usual suspects — but tell me yours.</div>
+        <textarea name="seam"></textarea>
+      </div>
+      <div class="q">
+        <label>How do you handle a client canceling something that's already been picked or staged?</label>
+        <textarea name="cancel"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-no">04</span><span class="sec-title">Fixing it</span></div>
+      <div class="q">
+        <label>Have you tried to solve this before? With what — and did it stick?</label>
+        <textarea name="tried"></textarea>
+      </div>
+      <div class="q">
+        <label>If you could wave a wand and fix one thing about how the warehouse and the system talk to each other, what would it be?</label>
+        <textarea name="wand"></textarea>
+      </div>
+      <div class="q">
+        <label>Who in the building would own the decision to bring in a tool for this?</label>
+        <input type="text" name="owner" placeholder="role or title is fine">
+      </div>
+    </section>
+
+    <section style="border-bottom:none">
+      <div class="sec-head"><span class="sec-no">05</span><span class="sec-title">Optional</span></div>
+      <div class="q">
+        <label>Open to a 20-minute follow-up call? Drop your name + best contact.</label>
+        <div class="hint">Totally optional — leave blank to stay anonymous.</div>
+        <input type="text" name="contact" placeholder="name · email or phone">
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="primary" id="email">Send responses</button>
+      <button type="button" class="ghost" id="download">Download as file</button>
+    </div>
+    <p class="note">Your answers are compiled on this page only. Nothing is sent until you tap a button above.</p>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="placard">Logged · Confidential</div>
+    <h2>Thank you — genuinely.</h2>
+    <p class="lede" style="margin:0 auto">This is the part I can't get from a search bar. I appreciate the time.</p>
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG: set your email so "Send responses" routes to you ======
+  const SEND_TO = "drice1749@gmail.com";  // <-- change this
+  // =====================================================================
+
+  function collect(){
+    const f = document.getElementById('form');
+    const data = {};
+    f.querySelectorAll('input[type=text], textarea').forEach(el=>{
+      if(el.value.trim()) data[el.name] = el.value.trim();
+    });
+    const freq = f.querySelector('input[name=freq]:checked');
+    if(freq) data.freq = freq.value;
+    const ch = [...f.querySelectorAll('input[name=ch]:checked')].map(c=>c.value);
+    if(ch.length) data.channels = ch.join(', ');
+    return data;
+  }
+
+  const LABELS = {
+    role:'Role/title', system:'System (WMS/ERP)', channels:'Channels',
+    track:'How they track location today', story:'Last mismatch — story',
+    freq:'Frequency', cost:'Cost when it goes wrong',
+    seam:'Channels that don\'t load cleanly', cancel:'Handling cancellations',
+    tried:'Tried to solve before', wand:'One thing they\'d fix',
+    owner:'Who owns the decision', contact:'Follow-up contact'
+  };
+
+  function asText(d){
+    let out = 'RACKPILOT — OPERATOR DISCOVERY RESPONSE\n';
+    out += '='.repeat(42) + '\n\n';
+    for(const k in LABELS){
+      if(d[k]) out += LABELS[k].toUpperCase() + ':\n' + d[k] + '\n\n';
+    }
+    out += '— submitted ' + new Date().toLocaleString();
+    return out;
+  }
+
+  function done(){
+    document.getElementById('form').style.display='none';
+    document.getElementById('thanks').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('email').onclick = ()=>{
+    const d = collect();
+    if(Object.keys(d).length===0){alert('Add a few answers first.');return;}
+    const body = encodeURIComponent(asText(d));
+    const subj = encodeURIComponent('Warehouse discovery — ' + (d.role||'operator') + (d.contact?(' ('+d.contact+')'):''));
+    window.location.href = `mailto:${SEND_TO}?subject=${subj}&body=${body}`;
+    setTimeout(done,400);
+  };
+
+  document.getElementById('download').onclick = ()=>{
+    const d = collect();
+    if(Object.keys(d).length===0){alert('Add a few answers first.');return;}
+    const blob = new Blob([asText(d)],{type:'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rackpilot-response-' + Date.now() + '.txt';
+    a.click();
+    done();
+  };
+</script>
+</body>
+</html>
